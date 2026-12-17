@@ -136,6 +136,7 @@ for (const node of graph) {
       iri: SCHEMAAI + term,
       comment: node['rdfs:comment'],
       coerceId: rangeIsObjectOnly(node),
+      shadows: expandCurie(node['schemaai:shadows']?.['@id']),
     })
   }
 }
@@ -205,7 +206,7 @@ const GENERATED_HEADER = {
   shadowedTerms: {
     note: 'org.ai ADR 0004 Q3 SHADOW: each bare term below binds to its schema.org.ai native; the external same-named sense (a false friend — different referent) stays reachable by its full IRI. Never re-homed, never borrowed.',
     shadows: Object.fromEntries(
-      native.filter((n) => n.shadows).map((n) => [n.term, n.shadows]),
+      [...native, ...nativeProps].filter((n) => n.shadows).map((n) => [n.term, n.shadows]),
     ),
   },
 }
@@ -226,6 +227,16 @@ function buildContextObject() {
   for (const e of extension) ctx[e.term] = e.iri // admitted extensions are schema.org.ai-homed (R3)
   for (const p of nativeProps) {
     ctx[p.term] = p.coerceId ? { '@id': p.iri, '@type': '@id' } : { '@id': p.iri }
+  }
+  // The default JSON-LD array is unordered. Literal maps (including arbitrary
+  // Examples columns) must survive expansion even when their keys have no IRI.
+  const { ordered, json } = config.propertyEncoding
+  for (const term of [...ordered, ...json]) {
+    if (!nativeProps.some((p) => p.term === term) || (ordered.includes(term) && json.includes(term))) {
+      throw new Error('Invalid property encoding for ' + term)
+    }
+    if (ordered.includes(term)) ctx[term]['@container'] = '@list'
+    else ctx[term]['@type'] = '@json'
   }
   for (const b of borrow) ctx[b.term] = b.iri
   return sortKeysDeep(ctx)
@@ -262,7 +273,7 @@ const profile = {
       .map((n) => ({ term: n.term, iri: n.iri, ...(n.shadows ? { shadows: n.shadows } : {}) }))
       .sort(byTerm),
     nativeProperties: nativeProps
-      .map((p) => ({ term: p.term, iri: p.iri, objectProperty: p.coerceId }))
+      .map((p) => ({ term: p.term, iri: p.iri, objectProperty: p.coerceId, ...(p.shadows ? { shadows: p.shadows } : {}) }))
       .sort(byTerm),
     borrow: borrow.map((b) => ({ term: b.term, iri: b.iri })).sort(byTerm),
     extension: extension

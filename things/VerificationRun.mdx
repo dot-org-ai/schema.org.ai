@@ -1,0 +1,27 @@
+---
+$id: https://schema.org.ai/VerificationRun
+$context: https://schema.org.ai
+$type: Class
+name: VerificationRun
+description: An evaluation of an identified subject against a particular revision of a specification.
+subClassOf:
+  - https://schema.org/Action
+---
+
+# VerificationRun
+
+An evaluation of an identified subject against a particular revision of a specification.
+
+`spec` and `specDigest` record what the verifier checked. `subject` identifies the deployment, release or other object it checked. The `verdict` may be `pass`, `fail` or `inconclusive`. An [attestation](Attestation.mdx) is separate from the verdict and may cover a failed run.
+
+```yaml
+$context: https://schema.org.ai
+$type: VerificationRun
+$id: https://example.org/runs/27
+subject: https://example.org/releases/17
+verifier: https://api.qa
+spec: https://example.org/specs/publishing
+specDigest: 74b3b0981f91996ed074221158e45fac09cb4444011c9ea5163b4d422832acfe
+verdict: inconclusive
+evidence: []
+```

@@ -1,0 +1,28 @@
+---
+$id: https://schema.org.ai/Scenario
+$context: https://schema.org.ai
+$type: Class
+name: Scenario
+description: An ordered example of a behavior, with its starting conditions, actions and expected outcomes.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Scenario
+
+An ordered example of a behavior, with its starting conditions, actions and expected outcomes.
+
+Use `given`, `when` and `then` for a single sequence. Use `steps` for interleaved actions and checks. Each row of `examples` supplies a complete set of string substitutions for one case. An inline scenario inherits the surrounding [Feature](Feature.mdx) vocabulary.
+
+```yaml
+$context: https://schema.org.ai
+$type: Scenario
+$id: https://example.org/specs/publishing/withdraw
+scenario: Withdraw an article
+steps:
+  - Given a draft
+  - When I publish it
+  - Then it is visible
+  - When I withdraw it
+  - Then it is hidden
+```

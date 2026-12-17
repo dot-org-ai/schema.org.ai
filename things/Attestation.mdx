@@ -1,0 +1,25 @@
+---
+$id: https://schema.org.ai/Attestation
+$context: https://schema.org.ai
+$type: Class
+name: Attestation
+description: A signed statement that binds a verifier to a particular report digest.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Attestation
+
+A signed statement that binds a verifier to a particular report digest.
+
+The verifier records the signing algorithm, public key, signature and report digest. Check the signature against a trusted key and the exact report before relying on it. An author can declare this shape without establishing trust. These example values are placeholders.
+
+```yaml
+$context: https://schema.org.ai
+$type: Attestation
+$id: https://example.org/attestations/42
+alg: Ed25519
+publicKey: <base64 public key>
+reportDigest: <sha256 digest>
+signature: <base64 signature>
+```

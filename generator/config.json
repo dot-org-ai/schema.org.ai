@@ -42,8 +42,19 @@
       "Occupation",
       "Action",
       "HowTo",
-      "Intangible"
+      "Intangible",
+      "name",
+      "observationAbout",
+      "measuredProperty",
+      "observationDate",
+      "value"
     ]
+  },
+
+  "propertyEncoding": {
+    "_comment": "Execution order matters in a feature. Keep ordered values in JSON-LD lists. Parameter names and example columns belong to the author, so preserve these maps and rows as JSON values.",
+    "ordered": ["vocabulary", "scenarios", "given", "when", "then", "steps"],
+    "json": ["examples", "with", "inputs"]
   },
 
   "venueOverlay": {

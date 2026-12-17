@@ -1,0 +1,24 @@
+---
+$id: https://schema.org.ai/KeyResult
+$context: https://schema.org.ai
+$type: Class
+name: KeyResult
+description: A measurable target used to assess progress toward an objective or service commitment.
+subClassOf:
+  - https://schema.org/Intangible
+---
+
+# KeyResult
+
+A measurable target used to assess progress toward an objective or service commitment.
+
+`metric` identifies the quantity, `target` states the desired value, and `window` specifies the measurement interval. Evaluation requires an approved measurement rule and independently collected [observations](Observation.mdx).
+
+```yaml
+$context: https://schema.org.ai
+$type: KeyResult
+$id: https://example.org/results/review-delivery
+metric: reviews delivered within one business day
+target: 95%
+window: 30 days
+```

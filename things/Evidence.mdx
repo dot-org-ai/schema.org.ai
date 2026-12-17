@@ -1,0 +1,23 @@
+---
+$id: https://schema.org.ai/Evidence
+$context: https://schema.org.ai
+$type: Class
+name: Evidence
+description: A record of the observations a verifier used to evaluate a claim.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Evidence
+
+A record of the observations a verifier used to evaluate a claim.
+
+`observations` identifies the original [observations](Observation.mdx) so a reader can inspect what the verifier saw. A [VerificationRun](VerificationRun.mdx) records the judgment based on this material.
+
+```yaml
+$context: https://schema.org.ai
+$type: Evidence
+$id: https://example.org/evidence/42
+observations:
+  - https://example.org/observations/42
+```

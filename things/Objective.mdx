@@ -1,0 +1,27 @@
+---
+$id: https://schema.org.ai/Objective
+$context: https://schema.org.ai
+$type: Class
+name: Objective
+description: An outcome an organization, team or individual seeks, assessed through measurable key results.
+subClassOf:
+  - https://schema.org/Intangible
+---
+
+# Objective
+
+An outcome an organization, team or individual seeks, assessed through measurable key results.
+
+Each entry in `results` identifies a [KeyResult](KeyResult.mdx). An objective may combine multiple measures taken over different windows.
+
+```yaml
+$context: https://schema.org.ai
+$type: Objective
+$id: https://example.org/objectives/reliable-delivery
+name: Deliver reviews on time
+results:
+  - $type: KeyResult
+    metric: reviews delivered within one business day
+    target: 95%
+    window: 30 days
+```

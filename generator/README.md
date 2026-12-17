@@ -53,6 +53,20 @@ Zero dependencies — pure Node ESM. Runs in CI with no `pnpm install`.
   (slow clock) over `schema.org` (fixed clock). Extends, never redefines
   (enforced at generation).
 
+## Digital specifications
+
+The ten new classes in [the specification profile](../README.md#digital-specifications)
+have no same-named Schema.org 30.1 class. They follow the native path (ADR 0004 Q4).
+An evidence record cites measurements using Schema.org's existing
+[Observation](../things/Observation.mdx) class (Q1). The `observations` property's
+range admits that class automatically. The seed adds its principal fields and `name`.
+
+Use a JSON-LD 1.1 processor with the generated `@context` object for local tests.
+The `propertyEncoding` policy preserves order via `@list` for scenarios, steps,
+their phase groups and vocabulary names. `examples`, `with` and `inputs` use
+`@json` because their user-defined keys are data, never context terms. A feature's
+`vocabulary` names are references for a separate verifier to resolve.
+
 ## The three-bucket classification rule (R3)
 
 Deterministic, driven by `things/*.mdx` front-matter `$context`, cross-checked
@@ -62,14 +76,13 @@ against `extensions.jsonld`:
   has no counterpart of that name; we are the sole authority. Mapped to
   `https://schema.org.ai/<Type>`. (A native MAY still declare `subClassOf` a
   schema.org parent for crawler-compat — that does not make it an extension; the
-  bucket is about authority over the *term*.) 31 types + 9 properties today
-  (three of them — Role, Event, Thesis — carry an ADR 0004 Q3 `shadows` marker).
+  bucket is about authority over the *term*.) See `profile.json` for the current census.
 - **borrow** — a schema.org term admitted to the profile and mapped to its
   canonical `https://schema.org/<Type>` IRI. We never re-home what schema.org
   defines. The 871-type `things/` mirror is **not** admitted wholesale (R3 demotes
   it to provenance courtesy docs); the profile admits only the blessed
   `borrowSeed` from `config.json` plus any schema.org parent structurally
-  referenced by a native. 19 terms today.
+  referenced by a native.
 - **extension** — a schema.org.ai-homed refinement of a schema.org counterpart
   (`subClassOf` the parent), admitted by ratified ruling only: **Team** (ADR 0002
   R3 third ruling) and **Product / Offer / Service / Company** (Nathan's F5
@@ -80,10 +93,13 @@ against `extensions.jsonld`:
 Two further authority states ride the profile:
 
 - **shadow** (org.ai ADR 0004 Q3) — a native whose name collides with an external
-  type of a *different referent* carries a structural `schemaai:shadows` marker in
+  term of a *different referent* carries a structural `schemaai:shadows` marker in
   `extensions.jsonld`; the bare term binds to ours, the external sense stays
   reachable by its full IRI. Shipped shadows: **Role** (F4), **Event** (ADR 0004
-  first application), **Thesis** (org.ai#11 + Q3 mechanics).
+  first application), **Thesis** (org.ai#11 + Q3 mechanics), and the verification
+  properties **steps** and **target**. Schema.org's `schema:steps` describes a
+  HowTo and `schema:target` identifies an Action entry point. A scenario has
+  ordered verification steps and a key result has a measurable target.
 - **not admitted** — ruled out entirely (config `notAdmitted`): **Business**
   (org.ai#11, 2026-07-18: "Company carries the referent; 'business' stays the
   Register-1 thesis word"). The generator throws if a not-admitted term reappears

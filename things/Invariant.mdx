@@ -1,0 +1,23 @@
+---
+$id: https://schema.org.ai/Invariant
+$context: https://schema.org.ai
+$type: Class
+name: Invariant
+description: A condition required to hold for every state in a specified domain.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Invariant
+
+A condition required to hold for every state in a specified domain.
+
+The `scope` identifies which states or transitions the invariant covers. The verifier determines what it can establish about that domain. A single passing example only covers the state it exercised.
+
+```yaml
+$context: https://schema.org.ai
+$type: Invariant
+$id: https://example.org/specs/publishing/draft-visibility
+scope: Every draft visible to an anonymous reader
+then: the response contains no unpublished body text
+```

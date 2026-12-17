@@ -28,10 +28,15 @@ See [Schema.org Observation properties](https://schema.org/Observation#propertie
 import { $ } from 'sdk.do'
 import type { Observation } from 'schema.org.ai'
 
-// Create a Observation
+// Record a measurement that an Evidence document can cite by its $id.
 const item: Observation = {
+  $context: 'https://schema.org.ai',
   $type: 'Observation',
-  name: 'Example Observation'
+  $id: 'https://example.org/observations/42',
+  observationAbout: 'https://example.org/services/reviews',
+  measuredProperty: 'reviews delivered within one business day',
+  observationDate: '2026-12-01',
+  value: '97%',
 }
 
 // Use semantic patterns

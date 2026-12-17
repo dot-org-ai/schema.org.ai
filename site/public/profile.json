@@ -27,7 +27,9 @@
       "shadows": {
         "Thesis": "https://schema.org/Thesis",
         "Role": "https://schema.org/Role",
-        "Event": "https://schema.org/Event"
+        "Event": "https://schema.org/Event",
+        "steps": "https://schema.org/steps",
+        "target": "https://schema.org/target"
       }
     }
   },
@@ -35,9 +37,9 @@
   "schemaVersion": "0.1.0",
   "spec": "ADR 0002 R3",
   "census": {
-    "native": 31,
-    "nativeProperties": 9,
-    "borrow": 19,
+    "native": 41,
+    "nativeProperties": 39,
+    "borrow": 25,
     "extensionAdmitted": 5,
     "extensionPending": []
   },
@@ -50,6 +52,14 @@
       {
         "term": "Agent",
         "iri": "https://schema.org.ai/Agent"
+      },
+      {
+        "term": "Assertion",
+        "iri": "https://schema.org.ai/Assertion"
+      },
+      {
+        "term": "Attestation",
+        "iri": "https://schema.org.ai/Attestation"
       },
       {
         "term": "CLI",
@@ -77,6 +87,14 @@
         "shadows": "https://schema.org/Event"
       },
       {
+        "term": "Evidence",
+        "iri": "https://schema.org.ai/Evidence"
+      },
+      {
+        "term": "Feature",
+        "iri": "https://schema.org.ai/Feature"
+      },
+      {
         "term": "Generation",
         "iri": "https://schema.org.ai/Generation"
       },
@@ -97,6 +115,10 @@
         "iri": "https://schema.org.ai/Industry"
       },
       {
+        "term": "Invariant",
+        "iri": "https://schema.org.ai/Invariant"
+      },
+      {
         "term": "InvestmentThesis",
         "iri": "https://schema.org.ai/InvestmentThesis"
       },
@@ -109,6 +131,10 @@
         "iri": "https://schema.org.ai/JobType"
       },
       {
+        "term": "KeyResult",
+        "iri": "https://schema.org.ai/KeyResult"
+      },
+      {
         "term": "LandingPage",
         "iri": "https://schema.org.ai/LandingPage"
       },
@@ -119,6 +145,10 @@
       {
         "term": "Model",
         "iri": "https://schema.org.ai/Model"
+      },
+      {
+        "term": "Objective",
+        "iri": "https://schema.org.ai/Objective"
       },
       {
         "term": "Problem",
@@ -142,6 +172,14 @@
         "iri": "https://schema.org.ai/SDK"
       },
       {
+        "term": "Scenario",
+        "iri": "https://schema.org.ai/Scenario"
+      },
+      {
+        "term": "ServiceLevelAgreement",
+        "iri": "https://schema.org.ai/ServiceLevelAgreement"
+      },
+      {
         "term": "Startup",
         "iri": "https://schema.org.ai/Startup"
       },
@@ -159,6 +197,10 @@
         "iri": "https://schema.org.ai/Tool"
       },
       {
+        "term": "VerificationRun",
+        "iri": "https://schema.org.ai/VerificationRun"
+      },
+      {
         "term": "Webhook",
         "iri": "https://schema.org.ai/Webhook"
       },
@@ -173,6 +215,16 @@
     ],
     "nativeProperties": [
       {
+        "term": "alg",
+        "iri": "https://schema.org.ai/alg",
+        "objectProperty": false
+      },
+      {
+        "term": "attestation",
+        "iri": "https://schema.org.ai/attestation",
+        "objectProperty": true
+      },
+      {
         "term": "capability",
         "iri": "https://schema.org.ai/capability",
         "objectProperty": true
@@ -183,8 +235,38 @@
         "objectProperty": false
       },
       {
+        "term": "evidence",
+        "iri": "https://schema.org.ai/evidence",
+        "objectProperty": true
+      },
+      {
+        "term": "examples",
+        "iri": "https://schema.org.ai/examples",
+        "objectProperty": false
+      },
+      {
+        "term": "feature",
+        "iri": "https://schema.org.ai/feature",
+        "objectProperty": false
+      },
+      {
+        "term": "given",
+        "iri": "https://schema.org.ai/given",
+        "objectProperty": false
+      },
+      {
         "term": "goal",
         "iri": "https://schema.org.ai/goal",
+        "objectProperty": false
+      },
+      {
+        "term": "inputs",
+        "iri": "https://schema.org.ai/inputs",
+        "objectProperty": false
+      },
+      {
+        "term": "metric",
+        "iri": "https://schema.org.ai/metric",
         "objectProperty": false
       },
       {
@@ -193,13 +275,90 @@
         "objectProperty": true
       },
       {
+        "term": "observations",
+        "iri": "https://schema.org.ai/observations",
+        "objectProperty": true
+      },
+      {
         "term": "prompt",
         "iri": "https://schema.org.ai/prompt",
         "objectProperty": true
       },
       {
+        "term": "publicKey",
+        "iri": "https://schema.org.ai/publicKey",
+        "objectProperty": false
+      },
+      {
+        "term": "reportDigest",
+        "iri": "https://schema.org.ai/reportDigest",
+        "objectProperty": false
+      },
+      {
+        "term": "results",
+        "iri": "https://schema.org.ai/results",
+        "objectProperty": true
+      },
+      {
+        "term": "scenario",
+        "iri": "https://schema.org.ai/scenario",
+        "objectProperty": false
+      },
+      {
+        "term": "scenarios",
+        "iri": "https://schema.org.ai/scenarios",
+        "objectProperty": true
+      },
+      {
+        "term": "scope",
+        "iri": "https://schema.org.ai/scope",
+        "objectProperty": false
+      },
+      {
+        "term": "service",
+        "iri": "https://schema.org.ai/service",
+        "objectProperty": true
+      },
+      {
+        "term": "signature",
+        "iri": "https://schema.org.ai/signature",
+        "objectProperty": false
+      },
+      {
+        "term": "spec",
+        "iri": "https://schema.org.ai/spec",
+        "objectProperty": true
+      },
+      {
+        "term": "specDigest",
+        "iri": "https://schema.org.ai/specDigest",
+        "objectProperty": false
+      },
+      {
+        "term": "steps",
+        "iri": "https://schema.org.ai/steps",
+        "objectProperty": false,
+        "shadows": "https://schema.org/steps"
+      },
+      {
+        "term": "subject",
+        "iri": "https://schema.org.ai/subject",
+        "objectProperty": true
+      },
+      {
+        "term": "target",
+        "iri": "https://schema.org.ai/target",
+        "objectProperty": false,
+        "shadows": "https://schema.org/target"
+      },
+      {
         "term": "temperature",
         "iri": "https://schema.org.ai/temperature",
+        "objectProperty": false
+      },
+      {
+        "term": "then",
+        "iri": "https://schema.org.ai/then",
         "objectProperty": false
       },
       {
@@ -211,6 +370,41 @@
         "term": "tool",
         "iri": "https://schema.org.ai/tool",
         "objectProperty": true
+      },
+      {
+        "term": "use",
+        "iri": "https://schema.org.ai/use",
+        "objectProperty": false
+      },
+      {
+        "term": "verdict",
+        "iri": "https://schema.org.ai/verdict",
+        "objectProperty": false
+      },
+      {
+        "term": "verifier",
+        "iri": "https://schema.org.ai/verifier",
+        "objectProperty": true
+      },
+      {
+        "term": "vocabulary",
+        "iri": "https://schema.org.ai/vocabulary",
+        "objectProperty": false
+      },
+      {
+        "term": "when",
+        "iri": "https://schema.org.ai/when",
+        "objectProperty": false
+      },
+      {
+        "term": "window",
+        "iri": "https://schema.org.ai/window",
+        "objectProperty": false
+      },
+      {
+        "term": "with",
+        "iri": "https://schema.org.ai/with",
+        "objectProperty": false
       },
       {
         "term": "workflow",
@@ -256,6 +450,10 @@
         "iri": "https://schema.org/Number"
       },
       {
+        "term": "Observation",
+        "iri": "https://schema.org/Observation"
+      },
+      {
         "term": "Occupation",
         "iri": "https://schema.org/Occupation"
       },
@@ -294,6 +492,26 @@
       {
         "term": "WebSite",
         "iri": "https://schema.org/WebSite"
+      },
+      {
+        "term": "measuredProperty",
+        "iri": "https://schema.org/measuredProperty"
+      },
+      {
+        "term": "name",
+        "iri": "https://schema.org/name"
+      },
+      {
+        "term": "observationAbout",
+        "iri": "https://schema.org/observationAbout"
+      },
+      {
+        "term": "observationDate",
+        "iri": "https://schema.org/observationDate"
+      },
+      {
+        "term": "value",
+        "iri": "https://schema.org/value"
       }
     ],
     "extension": [

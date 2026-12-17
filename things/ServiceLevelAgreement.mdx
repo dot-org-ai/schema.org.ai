@@ -1,0 +1,27 @@
+---
+$id: https://schema.org.ai/ServiceLevelAgreement
+$context: https://schema.org.ai
+$type: Class
+name: ServiceLevelAgreement
+description: A commitment to a level of performance for a particular service over a measurement window.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# ServiceLevelAgreement
+
+A commitment to a level of performance for a particular service over a measurement window.
+
+`service` identifies the [Service](Service.mdx). Each entry in `results` specifies a [KeyResult](KeyResult.mdx) such as availability, latency or turnaround.
+
+```yaml
+$context: https://schema.org.ai
+$type: ServiceLevelAgreement
+$id: https://example.org/agreements/reviews
+service: https://example.org/services/reviews
+results:
+  - $type: KeyResult
+    metric: reviews delivered within one business day
+    target: 95%
+    window: 30 days
+```

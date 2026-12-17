@@ -444,6 +444,476 @@
       "rdfs:subClassOf": {
         "@id": "schema:Intangible"
       }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Feature",
+      "rdfs:label": "Feature",
+      "rdfs:comment": "A named behavior described by one or more scenarios in a declared verification vocabulary.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Scenario",
+      "rdfs:label": "Scenario",
+      "rdfs:comment": "An ordered example of a behavior, with its starting conditions, actions and expected outcomes.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Assertion",
+      "rdfs:label": "Assertion",
+      "rdfs:comment": "A reusable expectation a verifier can check against an observation.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Invariant",
+      "rdfs:label": "Invariant",
+      "rdfs:comment": "A condition required to hold for every state in a specified domain.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Objective",
+      "rdfs:label": "Objective",
+      "rdfs:comment": "An outcome an organization, team or individual seeks, assessed through measurable key results.",
+      "rdfs:subClassOf": {
+        "@id": "schema:Intangible"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:KeyResult",
+      "rdfs:label": "KeyResult",
+      "rdfs:comment": "A measurable target used to assess progress toward an objective or service commitment.",
+      "rdfs:subClassOf": {
+        "@id": "schema:Intangible"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:ServiceLevelAgreement",
+      "rdfs:label": "ServiceLevelAgreement",
+      "rdfs:comment": "A commitment to a level of performance for a particular service over a measurement window.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:VerificationRun",
+      "rdfs:label": "VerificationRun",
+      "rdfs:comment": "An evaluation of an identified subject against a particular revision of a specification.",
+      "rdfs:subClassOf": {
+        "@id": "schema:Action"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Evidence",
+      "rdfs:label": "Evidence",
+      "rdfs:comment": "A record of the observations a verifier used to evaluate a claim.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdfs:Class",
+      "@id": "schemaai:Attestation",
+      "rdfs:label": "Attestation",
+      "rdfs:comment": "A signed statement that binds a verifier to a particular report digest.",
+      "rdfs:subClassOf": {
+        "@id": "schema:CreativeWork"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:feature",
+      "rdfs:label": "feature",
+      "rdfs:comment": "Human-readable name of the behavior described by a feature.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Feature"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:vocabulary",
+      "rdfs:label": "vocabulary",
+      "rdfs:comment": "Versioned vocabulary names required by the specification. The verifier controls the allowed bindings.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Feature"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:scenarios",
+      "rdfs:label": "scenarios",
+      "rdfs:comment": "Examples of a feature in declaration order.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Feature"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schemaai:Scenario"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:scenario",
+      "rdfs:label": "scenario",
+      "rdfs:comment": "Name of a scenario, optionally containing example placeholders.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Scenario"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:given",
+      "rdfs:label": "given",
+      "rdfs:comment": "Starting conditions for an example, in declaration order.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Scenario"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:when",
+      "rdfs:label": "when",
+      "rdfs:comment": "Actions to take after establishing the starting conditions.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Scenario"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:then",
+      "rdfs:label": "then",
+      "rdfs:comment": "Expected outcomes, expressed as vocabulary phrases or references to reusable assertions.",
+      "schema:domainIncludes": [
+        {
+          "@id": "schemaai:Scenario"
+        },
+        {
+          "@id": "schemaai:Assertion"
+        },
+        {
+          "@id": "schemaai:Invariant"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schemaai:Assertion"
+        }
+      ]
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:steps",
+      "rdfs:label": "steps",
+      "rdfs:comment": "Ordered verification steps with explicit phase keywords, including repeated actions and checks.",
+      "schemaai:shadows": {
+        "@id": "schema:steps"
+      },
+      "schema:domainIncludes": {
+        "@id": "schemaai:Scenario"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:examples",
+      "rdfs:label": "examples",
+      "rdfs:comment": "Rows of named string values to substitute into an example, preserved in their original order.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Scenario"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:use",
+      "rdfs:label": "use",
+      "rdfs:comment": "A reference that selects a reusable definition from a host-supplied registry.",
+      "schema:domainIncludes": {
+        "@id": "schema:Thing"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:with",
+      "rdfs:label": "with",
+      "rdfs:comment": "Named values supplied to a referenced definition.",
+      "schema:domainIncludes": {
+        "@id": "schema:Thing"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:inputs",
+      "rdfs:label": "inputs",
+      "rdfs:comment": "Names and scalar types of the parameters in a reusable assertion.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Assertion"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:scope",
+      "rdfs:label": "scope",
+      "rdfs:comment": "The domain in which a condition must hold for every state.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Invariant"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:results",
+      "rdfs:label": "results",
+      "rdfs:comment": "The measurable targets of an objective or a service commitment.",
+      "schema:domainIncludes": [
+        {
+          "@id": "schemaai:Objective"
+        },
+        {
+          "@id": "schemaai:ServiceLevelAgreement"
+        }
+      ],
+      "schema:rangeIncludes": {
+        "@id": "schemaai:KeyResult"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:metric",
+      "rdfs:label": "metric",
+      "rdfs:comment": "The quantity to measure for a key result.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:KeyResult"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:target",
+      "rdfs:label": "target",
+      "rdfs:comment": "The desired level of a metric, including units where needed.",
+      "schemaai:shadows": {
+        "@id": "schema:target"
+      },
+      "schema:domainIncludes": {
+        "@id": "schemaai:KeyResult"
+      },
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:Number"
+        }
+      ]
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:window",
+      "rdfs:label": "window",
+      "rdfs:comment": "The time interval over which a metric is evaluated.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:KeyResult"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:service",
+      "rdfs:label": "service",
+      "rdfs:comment": "The service covered by an agreement.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:ServiceLevelAgreement"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schemaai:Service"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:subject",
+      "rdfs:label": "subject",
+      "rdfs:comment": "The particular deployment, artifact or entity examined by a verification run.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Thing"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:spec",
+      "rdfs:label": "spec",
+      "rdfs:comment": "Stable identifier for the specification under evaluation.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Thing"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:specDigest",
+      "rdfs:label": "specDigest",
+      "rdfs:comment": "Digest identifying the exact revision of the evaluated specification.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:verifier",
+      "rdfs:label": "verifier",
+      "rdfs:comment": "Identity of the party responsible for evaluating the subject.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Thing"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:verdict",
+      "rdfs:label": "verdict",
+      "rdfs:comment": "The evaluation outcome, recorded as pass, fail or inconclusive.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:evidence",
+      "rdfs:label": "evidence",
+      "rdfs:comment": "Records the verifier used to reach the verdict.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schemaai:Evidence"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:observations",
+      "rdfs:label": "observations",
+      "rdfs:comment": "Measurements cited by this evidence record.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Evidence"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Observation"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:attestation",
+      "rdfs:label": "attestation",
+      "rdfs:comment": "A signed statement about the report produced by this run.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:VerificationRun"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schemaai:Attestation"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:alg",
+      "rdfs:label": "alg",
+      "rdfs:comment": "The signature algorithm a verifier used for an attestation.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Attestation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:publicKey",
+      "rdfs:label": "publicKey",
+      "rdfs:comment": "The public key supplied with a signature. Relying parties check its identity independently.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Attestation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:signature",
+      "rdfs:label": "signature",
+      "rdfs:comment": "The encoded signature over the report digest.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Attestation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
+    },
+    {
+      "@type": "rdf:Property",
+      "@id": "schemaai:reportDigest",
+      "rdfs:label": "reportDigest",
+      "rdfs:comment": "Digest of the report covered by a signature.",
+      "schema:domainIncludes": {
+        "@id": "schemaai:Attestation"
+      },
+      "schema:rangeIncludes": {
+        "@id": "schema:Text"
+      }
     }
   ]
 }

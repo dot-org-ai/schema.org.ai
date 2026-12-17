@@ -29,8 +29,51 @@ import type { Person, Agent, Organization, ThingRef } from 'schema.org.ai'
 
 The 0.1.x series ships hand-authored TypeScript types for the load-bearing
 Things — `Thing`, `ThingRef`, `Person`, `Agent`, `Organization`, plus the
-Agent-adjacent `Capability`, `Tool`, `Model`, `Workflow`. The full 871-type
+Agent-adjacent `Capability`, `Tool`, `Model`, `Workflow` and the digital specifications
+below. The full 871-type
 export, codegened from `things/*.mdx`, is targeted for 1.0.0.
+
+## Digital specifications
+
+Use the same fields in MDXLD frontmatter, YAML, JSON and TypeScript.
+
+```yaml
+$context: https://schema.org.ai
+$type: Feature
+$id: https://example.org/specs/publishing
+feature: Read a published post
+vocabulary:
+  - pages@1
+scenarios:
+  - scenario: Read the launch announcement
+    given: I am on the preview site
+    when: I read post "launch"
+    then:
+      - the post API returns the title "Doors open Friday"
+      - the MCP tool returns the same post and title
+```
+
+| Purpose | Types |
+| --- | --- |
+| Specify behavior | [Feature](things/Feature.mdx), [Scenario](things/Scenario.mdx), [Assertion](things/Assertion.mdx), [Invariant](things/Invariant.mdx) |
+| Describe commitments | [Objective](things/Objective.mdx), [KeyResult](things/KeyResult.mdx), [ServiceLevelAgreement](things/ServiceLevelAgreement.mdx) |
+| Record results | [VerificationRun](things/VerificationRun.mdx), [Observation](things/Observation.mdx), [Evidence](things/Evidence.mdx), [Attestation](things/Attestation.mdx) |
+
+A scenario can reference a reusable assertion using a host-approved name.
+
+```yaml
+then:
+  - use: performance/responds-within@1
+    with:
+      milliseconds: 100
+```
+
+`$context` supplies stable term identities. The `vocabulary` and `use` references
+are data. A verification host supplies the approved step definitions, reusable
+assertions and expected revision. A document declaring an attestation still
+requires an independent signature check. This package supplies types and
+[context mappings](generator/README.md#digital-specifications). Execution
+and verification belong to `digital-specs` and its host.
 
 ## Extensions to Schema.org
 

@@ -1,0 +1,24 @@
+---
+$id: https://schema.org.ai/Assertion
+$context: https://schema.org.ai
+$type: Class
+name: Assertion
+description: A reusable expectation a verifier can check against an observation.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Assertion
+
+A reusable expectation a verifier can check against an observation.
+
+Declare each parameter in `inputs` as `string`, `number` or `boolean`. An approved registry can bind a name such as `performance/responds-within@1` to this definition. A [Scenario](Scenario.mdx) can reference it through `use` and supply values in `with`.
+
+```yaml
+$context: https://schema.org.ai
+$type: Assertion
+$id: https://example.org/assertions/responds-within
+inputs:
+  milliseconds: number
+then: the response time is under <milliseconds>ms
+```

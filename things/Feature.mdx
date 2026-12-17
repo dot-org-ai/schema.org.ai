@@ -1,0 +1,36 @@
+---
+$id: https://schema.org.ai/Feature
+$context: https://schema.org.ai
+$type: Class
+name: Feature
+description: A named behavior described by one or more scenarios in a declared verification vocabulary.
+subClassOf:
+  - https://schema.org/CreativeWork
+---
+
+# Feature
+
+A named behavior described by one or more scenarios in a declared verification vocabulary.
+
+The stable `$id` identifies the promise across revisions. A verifier pins the approved revision separately. `vocabulary` lists the versioned names a host must resolve. Each entry in `scenarios` is an inline [Scenario](Scenario.mdx) with an optional examples table.
+
+```yaml
+$context: https://schema.org.ai
+$type: Feature
+$id: https://example.org/specs/publishing
+feature: Published articles
+vocabulary:
+  - pages@1
+scenarios:
+  - scenario: Read the launch announcement on the <surface> site
+    given: I am on the <surface> site
+    when: I read post "launch"
+    then:
+      - the post API returns the title "<title>"
+      - the MCP tool returns the same post and title
+    examples:
+      - surface: preview
+        title: Doors open Friday
+      - surface: production
+        title: Doors open Monday
+```

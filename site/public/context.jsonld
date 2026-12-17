@@ -27,7 +27,9 @@
       "shadows": {
         "Thesis": "https://schema.org/Thesis",
         "Role": "https://schema.org/Role",
-        "Event": "https://schema.org/Event"
+        "Event": "https://schema.org/Event",
+        "steps": "https://schema.org/steps",
+        "target": "https://schema.org/target"
       }
     }
   },
@@ -44,6 +46,8 @@
     "Action": "https://schema.org/Action",
     "Agent": "https://schema.org.ai/Agent",
     "Article": "https://schema.org/Article",
+    "Assertion": "https://schema.org.ai/Assertion",
+    "Attestation": "https://schema.org.ai/Attestation",
     "BlogPosting": "https://schema.org/BlogPosting",
     "CLI": "https://schema.org.ai/CLI",
     "Capability": "https://schema.org.ai/Capability",
@@ -53,6 +57,8 @@
     "Department": "https://schema.org.ai/Department",
     "DigitalProperty": "https://schema.org.ai/DigitalProperty",
     "Event": "https://schema.org.ai/Event",
+    "Evidence": "https://schema.org.ai/Evidence",
+    "Feature": "https://schema.org.ai/Feature",
     "Generation": "https://schema.org.ai/Generation",
     "HowTo": "https://schema.org/HowTo",
     "Hypothesis": "https://schema.org.ai/Hypothesis",
@@ -62,13 +68,17 @@
     "Industry": "https://schema.org.ai/Industry",
     "Intangible": "https://schema.org/Intangible",
     "Integer": "https://schema.org/Integer",
+    "Invariant": "https://schema.org.ai/Invariant",
     "InvestmentThesis": "https://schema.org.ai/InvestmentThesis",
     "JTBD": "https://schema.org.ai/JTBD",
     "JobType": "https://schema.org.ai/JobType",
+    "KeyResult": "https://schema.org.ai/KeyResult",
     "LandingPage": "https://schema.org.ai/LandingPage",
     "MCP": "https://schema.org.ai/MCP",
     "Model": "https://schema.org.ai/Model",
     "Number": "https://schema.org/Number",
+    "Objective": "https://schema.org.ai/Objective",
+    "Observation": "https://schema.org/Observation",
     "Occupation": "https://schema.org/Occupation",
     "Offer": "https://schema.org.ai/Offer",
     "Organization": "https://schema.org/Organization",
@@ -80,7 +90,9 @@
     "Prompt": "https://schema.org.ai/Prompt",
     "Role": "https://schema.org.ai/Role",
     "SDK": "https://schema.org.ai/SDK",
+    "Scenario": "https://schema.org.ai/Scenario",
     "Service": "https://schema.org.ai/Service",
+    "ServiceLevelAgreement": "https://schema.org.ai/ServiceLevelAgreement",
     "SoftwareApplication": "https://schema.org/SoftwareApplication",
     "Startup": "https://schema.org.ai/Startup",
     "Task": "https://schema.org.ai/Task",
@@ -89,12 +101,20 @@
     "Thesis": "https://schema.org.ai/Thesis",
     "Thing": "https://schema.org/Thing",
     "Tool": "https://schema.org.ai/Tool",
+    "VerificationRun": "https://schema.org.ai/VerificationRun",
     "WebAPI": "https://schema.org/WebAPI",
     "WebPage": "https://schema.org/WebPage",
     "WebSite": "https://schema.org/WebSite",
     "Webhook": "https://schema.org.ai/Webhook",
     "Worker": "https://schema.org.ai/Worker",
     "Workflow": "https://schema.org.ai/Workflow",
+    "alg": {
+      "@id": "https://schema.org.ai/alg"
+    },
+    "attestation": {
+      "@id": "https://schema.org.ai/attestation",
+      "@type": "@id"
+    },
     "capability": {
       "@id": "https://schema.org.ai/capability",
       "@type": "@id"
@@ -102,21 +122,101 @@
     "digital": {
       "@id": "https://schema.org.ai/digital"
     },
+    "evidence": {
+      "@id": "https://schema.org.ai/evidence",
+      "@type": "@id"
+    },
+    "examples": {
+      "@id": "https://schema.org.ai/examples",
+      "@type": "@json"
+    },
+    "feature": {
+      "@id": "https://schema.org.ai/feature"
+    },
+    "given": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/given"
+    },
     "goal": {
       "@id": "https://schema.org.ai/goal"
     },
+    "inputs": {
+      "@id": "https://schema.org.ai/inputs",
+      "@type": "@json"
+    },
+    "measuredProperty": "https://schema.org/measuredProperty",
+    "metric": {
+      "@id": "https://schema.org.ai/metric"
+    },
     "model": {
       "@id": "https://schema.org.ai/model",
+      "@type": "@id"
+    },
+    "name": "https://schema.org/name",
+    "observationAbout": "https://schema.org/observationAbout",
+    "observationDate": "https://schema.org/observationDate",
+    "observations": {
+      "@id": "https://schema.org.ai/observations",
       "@type": "@id"
     },
     "prompt": {
       "@id": "https://schema.org.ai/prompt",
       "@type": "@id"
     },
+    "publicKey": {
+      "@id": "https://schema.org.ai/publicKey"
+    },
+    "reportDigest": {
+      "@id": "https://schema.org.ai/reportDigest"
+    },
+    "results": {
+      "@id": "https://schema.org.ai/results",
+      "@type": "@id"
+    },
+    "scenario": {
+      "@id": "https://schema.org.ai/scenario"
+    },
+    "scenarios": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/scenarios",
+      "@type": "@id"
+    },
     "schema": "https://schema.org/",
     "schemaai": "https://schema.org.ai/",
+    "scope": {
+      "@id": "https://schema.org.ai/scope"
+    },
+    "service": {
+      "@id": "https://schema.org.ai/service",
+      "@type": "@id"
+    },
+    "signature": {
+      "@id": "https://schema.org.ai/signature"
+    },
+    "spec": {
+      "@id": "https://schema.org.ai/spec",
+      "@type": "@id"
+    },
+    "specDigest": {
+      "@id": "https://schema.org.ai/specDigest"
+    },
+    "steps": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/steps"
+    },
+    "subject": {
+      "@id": "https://schema.org.ai/subject",
+      "@type": "@id"
+    },
+    "target": {
+      "@id": "https://schema.org.ai/target"
+    },
     "temperature": {
       "@id": "https://schema.org.ai/temperature"
+    },
+    "then": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/then"
     },
     "tokens": {
       "@id": "https://schema.org.ai/tokens"
@@ -124,6 +224,32 @@
     "tool": {
       "@id": "https://schema.org.ai/tool",
       "@type": "@id"
+    },
+    "use": {
+      "@id": "https://schema.org.ai/use"
+    },
+    "value": "https://schema.org/value",
+    "verdict": {
+      "@id": "https://schema.org.ai/verdict"
+    },
+    "verifier": {
+      "@id": "https://schema.org.ai/verifier",
+      "@type": "@id"
+    },
+    "vocabulary": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/vocabulary"
+    },
+    "when": {
+      "@container": "@list",
+      "@id": "https://schema.org.ai/when"
+    },
+    "window": {
+      "@id": "https://schema.org.ai/window"
+    },
+    "with": {
+      "@id": "https://schema.org.ai/with",
+      "@type": "@json"
     },
     "workflow": {
       "@id": "https://schema.org.ai/workflow",
