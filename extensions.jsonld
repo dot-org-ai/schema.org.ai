@@ -587,31 +587,41 @@
       "@type": "rdf:Property",
       "@id": "schemaai:given",
       "rdfs:label": "given",
-      "rdfs:comment": "Starting conditions for an example, in declaration order.",
+      "rdfs:comment": "Starting conditions for an example, expressed as phrases or named predicates.",
       "schema:domainIncludes": {
         "@id": "schemaai:Scenario"
       },
-      "schema:rangeIncludes": {
-        "@id": "schema:Text"
-      }
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:StructuredValue"
+        }
+      ]
     },
     {
       "@type": "rdf:Property",
       "@id": "schemaai:when",
       "rdfs:label": "when",
-      "rdfs:comment": "Actions to take after establishing the starting conditions.",
+      "rdfs:comment": "Actions to perform in order. Each action is a phrase or a single named predicate.",
       "schema:domainIncludes": {
         "@id": "schemaai:Scenario"
       },
-      "schema:rangeIncludes": {
-        "@id": "schema:Text"
-      }
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:StructuredValue"
+        }
+      ]
     },
     {
       "@type": "rdf:Property",
       "@id": "schemaai:then",
       "rdfs:label": "then",
-      "rdfs:comment": "Expected outcomes, expressed as vocabulary phrases or references to reusable assertions.",
+      "rdfs:comment": "Expected outcomes expressed as vocabulary phrases, named predicates or references to reusable assertions.",
       "schema:domainIncludes": [
         {
           "@id": "schemaai:Scenario"
@@ -626,6 +636,9 @@
       "schema:rangeIncludes": [
         {
           "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:StructuredValue"
         },
         {
           "@id": "schemaai:Assertion"
@@ -672,7 +685,7 @@
       "@type": "rdf:Property",
       "@id": "schemaai:with",
       "rdfs:label": "with",
-      "rdfs:comment": "Named values supplied to a referenced definition.",
+      "rdfs:comment": "Named values supplied to a referenced definition, including parameters forwarded from an enclosing assertion.",
       "schema:domainIncludes": {
         "@id": "schema:Thing"
       }

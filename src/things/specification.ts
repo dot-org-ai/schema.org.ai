@@ -6,18 +6,25 @@ type Linked<T extends string> = Pick<Thing<T>, '$type' | '$id'> & {
 }
 
 type List<T> = readonly [T, ...T[]]
-type Lines = string | List<string>
+type OneOrMore<T> = T | List<T>
 type Step = `${'Given' | 'When' | 'Then' | 'And' | 'But'} ${string}`
+
+export type Scalar = string | number | boolean
+
+/** Predicate names come from the approved vocabulary. The host checks key names and arity. */
+export type Predicate = Readonly<Record<string, Scalar>> & { use?: never; with?: never }
+export type Condition = string | Predicate
+export type Expectation = Condition | Use
 
 /** The verification host resolves this key against its approved definitions. */
 export type Use = {
   use: string
-  with?: Readonly<Record<string, string | number | boolean>>
+  with?: Readonly<Record<string, Scalar>>
 }
 
 export type AssertionBody = {
   inputs?: Readonly<Record<string, 'string' | 'number' | 'boolean'>>
-  then: Lines
+  then: OneOrMore<Expectation>
 }
 
 export type Assertion = Linked<'Assertion'> & AssertionBody
@@ -28,9 +35,10 @@ export type ScenarioBody = {
   examples?: List<Readonly<Record<string, string>>>
 } & (
   | {
-      given?: Lines
-      when?: Lines
-      then: string | Use | List<string | Use>
+      given?: OneOrMore<Condition>
+      /** Each action map has a single key. Use a list for sequential actions. */
+      when?: OneOrMore<Condition>
+      then: OneOrMore<Expectation>
       steps?: never
     }
   | {
@@ -52,7 +60,7 @@ export type Feature = Linked<'Feature'> & {
 /** A claim over every state in the stated scope. */
 export type Invariant = Linked<'Invariant'> & {
   scope: string
-  then: Lines
+  then: OneOrMore<Expectation>
 }
 
 export type KeyResult = Linked<'KeyResult'> & {
@@ -88,7 +96,7 @@ export type Observation = Linked<'Observation'> & {
   observationAbout: ThingRef
   observationDate: string
   measuredProperty: string
-  value: string | number | boolean
+  value: Scalar
 }
 
 export type Evidence = Linked<'Evidence'> & {

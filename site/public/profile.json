@@ -39,7 +39,7 @@
   "census": {
     "native": 41,
     "nativeProperties": 39,
-    "borrow": 25,
+    "borrow": 26,
     "extensionAdmitted": 5,
     "extensionPending": []
   },
@@ -472,6 +472,10 @@
       {
         "term": "SoftwareApplication",
         "iri": "https://schema.org/SoftwareApplication"
+      },
+      {
+        "term": "StructuredValue",
+        "iri": "https://schema.org/StructuredValue"
       },
       {
         "term": "Text",

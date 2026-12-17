@@ -26,3 +26,18 @@ steps:
   - When I withdraw it
   - Then it is hidden
 ```
+
+## Predicate maps
+
+Name a predicate and supply a string, number or boolean for the host to bind.
+Each map in `when` contains one action. Lists preserve repeated actions and
+explicit ordering. This example relies on the enclosing feature's vocabulary.
+
+```yaml
+scenario: Read the launch announcement
+given: I am on the preview site
+when: { readPost: launch }
+then:
+  - postTitle: Doors open Friday
+  - the MCP tool returns the same post and title
+```

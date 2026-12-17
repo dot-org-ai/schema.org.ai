@@ -62,10 +62,21 @@ An evidence record cites measurements using Schema.org's existing
 range admits that class automatically. The seed adds its principal fields and `name`.
 
 Use a JSON-LD 1.1 processor with the generated `@context` object for local tests.
-The `propertyEncoding` policy preserves order via `@list` for scenarios, steps,
-their phase groups and vocabulary names. `examples`, `with` and `inputs` use
-`@json` because their user-defined keys are data, never context terms. A feature's
-`vocabulary` names are references for a separate verifier to resolve.
+Rename the MDXLD `$context` key to `@context` at the boundary. The generated
+context already aliases `$id` and `$type`.
+
+- `@list` preserves ordered scenarios, explicit steps and vocabulary names.
+- Each `given`, `when` or `then` value is a single `@json` literal. Predicate keys,
+  booleans, numbers and nested `use` references stay intact even when a key
+  has no IRI or matches a context term. Parameter maps and Examples rows also
+  use `@json`. Only the verification host interprets these values.
+- The `examples` term also uses `@set` to keep the array wrapper during
+  compaction. The entire ordered table is one JSON value. A processor may
+  compact a one-item phase array to its equivalent scalar or map. Use the
+  source document for byte-level identity checks.
+
+`pnpm test` expands, serializes and compacts the examples in
+`test/context.test.js` using a local context loader.
 
 ## The three-bucket classification rule (R3)
 

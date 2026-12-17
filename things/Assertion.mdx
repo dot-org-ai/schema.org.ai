@@ -22,3 +22,22 @@ inputs:
   milliseconds: number
 then: the response time is under <milliseconds>ms
 ```
+
+## Composing checks
+
+An enclosing assertion can forward an input to the definition above. The host
+binds `status` to a numeric predicate and resolves the timing assertion through
+its approved registry. It rejects unknown names and circular references.
+
+```yaml
+$context: https://schema.org.ai
+$type: Assertion
+$id: https://example.org/assertions/fast-success
+inputs:
+  milliseconds: number
+then:
+  - status: 200
+  - use: performance/responds-within@1
+    with:
+      milliseconds: <milliseconds>
+```

@@ -95,6 +95,7 @@
     "ServiceLevelAgreement": "https://schema.org.ai/ServiceLevelAgreement",
     "SoftwareApplication": "https://schema.org/SoftwareApplication",
     "Startup": "https://schema.org.ai/Startup",
+    "StructuredValue": "https://schema.org/StructuredValue",
     "Task": "https://schema.org.ai/Task",
     "Team": "https://schema.org.ai/Team",
     "Text": "https://schema.org/Text",
@@ -127,6 +128,7 @@
       "@type": "@id"
     },
     "examples": {
+      "@container": "@set",
       "@id": "https://schema.org.ai/examples",
       "@type": "@json"
     },
@@ -134,8 +136,8 @@
       "@id": "https://schema.org.ai/feature"
     },
     "given": {
-      "@container": "@list",
-      "@id": "https://schema.org.ai/given"
+      "@id": "https://schema.org.ai/given",
+      "@type": "@json"
     },
     "goal": {
       "@id": "https://schema.org.ai/goal"
@@ -215,8 +217,8 @@
       "@id": "https://schema.org.ai/temperature"
     },
     "then": {
-      "@container": "@list",
-      "@id": "https://schema.org.ai/then"
+      "@id": "https://schema.org.ai/then",
+      "@type": "@json"
     },
     "tokens": {
       "@id": "https://schema.org.ai/tokens"
@@ -241,8 +243,8 @@
       "@id": "https://schema.org.ai/vocabulary"
     },
     "when": {
-      "@container": "@list",
-      "@id": "https://schema.org.ai/when"
+      "@id": "https://schema.org.ai/when",
+      "@type": "@json"
     },
     "window": {
       "@id": "https://schema.org.ai/window"

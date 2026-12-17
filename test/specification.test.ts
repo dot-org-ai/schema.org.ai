@@ -4,6 +4,7 @@ import {
   type Assertion,
   type Feature,
   type Objective,
+  type Predicate,
   type ScenarioBody,
   type Specification,
   type Thing,
@@ -16,7 +17,10 @@ const timing = {
   $id: 'https://example.org/assertions/responds-within',
   $type: 'Assertion',
   inputs: { milliseconds: 'number' },
-  then: 'the response time is under <milliseconds>ms',
+  then: [
+    { status: 200 },
+    { use: 'performance/responds-within@1', with: { milliseconds: '<milliseconds>' } },
+  ],
 } as const satisfies Assertion
 
 const feature = {
@@ -28,10 +32,11 @@ const feature = {
   scenarios: [
     {
       scenario: 'Read the announcement on <surface>',
-      given: 'I am on the <surface> site',
-      when: 'I read post "launch"',
+      given: { surface: '<surface>', signedIn: false },
+      when: [{ readPost: 'launch' }, { retry: 1 }],
       then: [
         'the post API returns the title "<title>"',
+        { 'response.empty': false, status: 200 },
         { use: 'performance/responds-within@1', with: { milliseconds: 100 } },
       ],
       examples: [{ surface: 'preview', title: 'Doors open Friday' }],
@@ -59,6 +64,10 @@ it('rejects mixed steps, empty tables, non-string cells and misplaced authority 
   expectTypeOf<Mixed>().not.toMatchTypeOf<ScenarioBody>()
   expectTypeOf<Empty>().not.toMatchTypeOf<ScenarioBody>()
   expectTypeOf<Numeric>().not.toMatchTypeOf<ScenarioBody>()
+  expectTypeOf<{ use: string }>().not.toMatchTypeOf<Predicate>()
+  expectTypeOf<{ latency: { lt: number } }>().not.toMatchTypeOf<Predicate>()
+  expectTypeOf<{ status: null }>().not.toMatchTypeOf<Predicate>()
+  expectTypeOf<{ scenario: 'A'; when: { use: string }; then: 'B' }>().not.toMatchTypeOf<ScenarioBody>()
   expectTypeOf<VerificationRun>().not.toMatchTypeOf<Specification>()
   expectTypeOf<Feature>().not.toHaveProperty('verdict')
 })

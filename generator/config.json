@@ -52,9 +52,10 @@
   },
 
   "propertyEncoding": {
-    "_comment": "Execution order matters in a feature. Keep ordered values in JSON-LD lists. Parameter names and example columns belong to the author, so preserve these maps and rows as JSON values.",
-    "ordered": ["vocabulary", "scenarios", "given", "when", "then", "steps"],
-    "json": ["examples", "with", "inputs"]
+    "_comment": "Preserve ordered nodes and phrases as JSON-LD lists. Phase values and bindings can contain arbitrary keys, so keep each as a JSON literal. Examples must remain an array even when there is only one row.",
+    "ordered": ["vocabulary", "scenarios", "steps"],
+    "json": ["given", "when", "then", "with", "inputs"],
+    "jsonArrays": ["examples"]
   },
 
   "venueOverlay": {

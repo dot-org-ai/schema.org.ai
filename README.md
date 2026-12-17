@@ -47,9 +47,9 @@ vocabulary:
 scenarios:
   - scenario: Read the launch announcement
     given: I am on the preview site
-    when: I read post "launch"
+    when: { readPost: launch }
     then:
-      - the post API returns the title "Doors open Friday"
+      - postTitle: Doors open Friday
       - the MCP tool returns the same post and title
 ```
 
@@ -59,7 +59,13 @@ scenarios:
 | Describe commitments | [Objective](things/Objective.mdx), [KeyResult](things/KeyResult.mdx), [ServiceLevelAgreement](things/ServiceLevelAgreement.mdx) |
 | Record results | [VerificationRun](things/VerificationRun.mdx), [Observation](things/Observation.mdx), [Evidence](things/Evidence.mdx), [Attestation](things/Attestation.mdx) |
 
-A scenario can reference a reusable assertion using a host-approved name.
+Each phase accepts a phrase, a predicate map or a list. A map binds names
+from the selected vocabulary to strings, numbers or booleans. Write one
+action per `when` map and use a list for multiple actions. The verification
+host checks the keys, input types and action count.
+
+A scenario or [another assertion](things/Assertion.mdx) can reference an
+approved assertion in `then`. Forward parameters using `<name>`.
 
 ```yaml
 then:

@@ -228,15 +228,24 @@ function buildContextObject() {
   for (const p of nativeProps) {
     ctx[p.term] = p.coerceId ? { '@id': p.iri, '@type': '@id' } : { '@id': p.iri }
   }
-  // The default JSON-LD array is unordered. Literal maps (including arbitrary
-  // Examples columns) must survive expansion even when their keys have no IRI.
-  const { ordered, json } = config.propertyEncoding
-  for (const term of [...ordered, ...json]) {
-    if (!nativeProps.some((p) => p.term === term) || (ordered.includes(term) && json.includes(term))) {
-      throw new Error('Invalid property encoding for ' + term)
+  // A phase is a single JSON value. This keeps ordered arrays, nested references
+  // and keys like "status" opaque to the graph's term and IRI expansion.
+  const encodings = {
+    ordered: { '@container': '@list' },
+    json: { '@type': '@json' },
+    // @set prevents compaction from unwrapping a single Examples row.
+    // The rows themselves stay ordered inside the one @json literal.
+    jsonArrays: { '@type': '@json', '@container': '@set' },
+  }
+  const encoded = new Set()
+  for (const [kind, encoding] of Object.entries(encodings)) {
+    for (const term of config.propertyEncoding[kind]) {
+      if (encoded.has(term) || !nativeProps.some((p) => p.term === term)) {
+        throw new Error('Invalid property encoding for ' + term)
+      }
+      ctx[term] = { ...ctx[term], ...encoding }
+      encoded.add(term)
     }
-    if (ordered.includes(term)) ctx[term]['@container'] = '@list'
-    else ctx[term]['@type'] = '@json'
   }
   for (const b of borrow) ctx[b.term] = b.iri
   return sortKeysDeep(ctx)
