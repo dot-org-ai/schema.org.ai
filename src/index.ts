@@ -29,6 +29,23 @@ export { refId, refType } from './things/thing'
 export type { Person } from './things/person'
 export type { Organization } from './things/organization'
 export type { Agent, Capability, Tool, Model, Workflow } from './things/agent'
+export type {
+  Specification,
+  Feature,
+  Scenario,
+  ScenarioBody,
+  Assertion,
+  AssertionBody,
+  Use,
+  Invariant,
+  Objective,
+  KeyResult,
+  ServiceLevelAgreement,
+  VerificationRun,
+  Observation,
+  Evidence,
+  Attestation,
+} from './things/specification'
 
 /** Canonical IRIs for the types this package ships. */
 export const IRIS = {
@@ -40,6 +57,17 @@ export const IRIS = {
   Tool: 'https://schema.org.ai/Tool',
   Model: 'https://schema.org.ai/Model',
   Workflow: 'https://schema.org.ai/Workflow',
+  Feature: 'https://schema.org.ai/Feature',
+  Scenario: 'https://schema.org.ai/Scenario',
+  Assertion: 'https://schema.org.ai/Assertion',
+  Invariant: 'https://schema.org.ai/Invariant',
+  Objective: 'https://schema.org.ai/Objective',
+  KeyResult: 'https://schema.org.ai/KeyResult',
+  ServiceLevelAgreement: 'https://schema.org.ai/ServiceLevelAgreement',
+  VerificationRun: 'https://schema.org.ai/VerificationRun',
+  Observation: 'https://schema.org/Observation',
+  Evidence: 'https://schema.org.ai/Evidence',
+  Attestation: 'https://schema.org.ai/Attestation',
 } as const
 
 /** The npm package name — published at this exact identifier. */

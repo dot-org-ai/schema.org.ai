@@ -68,6 +68,25 @@ then:
       milliseconds: 100
 ```
 
+Use `Feature` for a linked document and `ScenarioBody` for one of its inline
+scenarios. In TypeScript the exported types work with MDXLD's `TypedData` and
+`MDXLDDocument`, without importing the runtime in this package.
+
+```ts
+import type { Feature, Assertion } from 'schema.org.ai'
+import type { MDXLDDocument } from 'mdxld'
+
+type FeatureDocument = MDXLDDocument<Feature>
+
+const timing = {
+  $context: 'https://schema.org.ai',
+  $type: 'Assertion',
+  $id: 'https://example.org/assertions/responds-within',
+  inputs: { milliseconds: 'number' },
+  then: 'the response time is under <milliseconds>ms',
+} as const satisfies Assertion
+```
+
 `$context` supplies stable term identities. The `vocabulary` and `use` references
 are data. A verification host supplies the approved step definitions, reusable
 assertions and expected revision. A document declaring an attestation still

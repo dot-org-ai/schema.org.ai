@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { IRIS } from '../src/index'
 
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const doc = read('site/public/context.jsonld')
@@ -8,6 +9,12 @@ const schema = 'https://schema.org/'
 const ai = 'https://schema.org.ai/'
 
 describe('digital specification context', () => {
+  it('resolves every public class to the same IRI as the package', () => {
+    for (const [term, iri] of Object.entries(IRIS)) {
+      expect(context[term]).toBe(iri)
+    }
+  })
+
   it('keeps measurements, services and organizations at their established IRIs', () => {
     expect(context.Observation).toBe(schema + 'Observation')
     for (const field of ['measuredProperty', 'observationAbout', 'observationDate', 'value']) {

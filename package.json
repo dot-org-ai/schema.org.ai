@@ -24,7 +24,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p test/tsconfig.json",
     "test": "vitest run",
     "gen:context": "node generator/build-context.mjs",
     "check:context": "node generator/check-context.mjs",
